@@ -2,7 +2,7 @@
 
 A conversational agent that answers founder-level business questions ("How's our pipeline looking for the energy sector this quarter?") by querying two live monday.com boards — **Deals** (sales pipeline) and **Work Orders** (project execution + billing) — dynamically, cleaning the messy real-world data on the way, and responding with insight and caveats, not just raw numbers.
 
-**Live app:** _added once deployed — see `DEPLOY_URL` placeholder below_
+**Live app:** https://skylark-drones-bussiness-agent.vercel.app (frontend, Vercel) → talks to https://skylark-drones-bussiness-agent.onrender.com (backend API, Render)
 **Repo:** https://github.com/rakeshvemana/SKYLARK_DRONES_BUSSINESS_AGENT
 
 ---
@@ -142,7 +142,7 @@ pytest tests/ -q
 ### 7b. Frontend on Vercel
 
 1. On Vercel: *Add New* → *Project* → import the same GitHub repo.
-2. Set **Root Directory** to `frontend`. Framework preset: *Other* (it's a static file, no build step, no build/output command needed).
+2. Set **Root Directory** to `frontend`. Framework preset: *Other* (it's a static file, no build step, no build/output command needed). Vercel project names must be lowercase — if it pre-fills the GitHub repo's (uppercase) name, edit it before deploying.
 3. Before or after the first deploy, edit `frontend/config.js` so `window.__SKYLARK_API_BASE__` is the Render URL from 7a, commit, and redeploy (Vercel redeploys automatically on push).
 4. That's the live app URL to share.
 
