@@ -28,7 +28,7 @@ A conversational agent that answers founder-level business questions ("How's our
  FastAPI app (backend/app/main.py)  — hosted on Render
        │
        ▼
- Agent loop (services/agent.py)  ── tool-calling ──►  Groq (Llama 3.3, OpenAI-compatible API)
+ Agent loop (services/agent.py)  ── tool-calling ──►  Groq (GPT-OSS 20B, OpenAI-compatible API)
        │
        ▼  calls
  Analytics functions (services/analytics.py)
@@ -55,7 +55,7 @@ Two small services, split for the usual reasons: the frontend is static (nothing
 | Layer | Choice | Why |
 |---|---|---|
 | Backend | Python 3.11 + FastAPI | Fast to build, typed, async-ready, trivial to deploy on Render's free tier. |
-| LLM | Groq (Llama 3.3 70B versatile) via the OpenAI-compatible chat-completions API | Free tier, fast inference, solid tool-calling support — no paid key required to run this project. Swapping to OpenAI/Anthropic is a one-line change (`GROQ_BASE_URL` + `GROQ_API_KEY` + client construction in `agent.py`). |
+| LLM | Groq (`openai/gpt-oss-20b`) via the OpenAI-compatible chat-completions API | Fast inference, solid tool-calling support, low per-token cost with no paid-tier gate — no Enterprise contract required (Groq moved its Llama 3.x models behind an Enterprise-only tier after this project started; GPT-OSS 20B is the developer-tier equivalent). Swapping to OpenAI/Anthropic or another Groq model is a one-line change (`GROQ_MODEL` / `GROQ_BASE_URL` / `GROQ_API_KEY` in `.env`). |
 | Data source | monday.com GraphQL API v2 | Specified by the assignment; read-only integration. |
 | Frontend | Single static HTML/CSS/vanilla JS page | The deliverable is the agent, not a SPA — kept to one dependency-free file so there's nothing extra to build or deploy. |
 | Hosting (frontend) | Vercel (free static hosting) | Zero-build static deploys straight from GitHub, instant global CDN, zero cost. |
@@ -135,7 +135,7 @@ pytest tests/ -q
 2. On Render: *New* → *Blueprint* → connect the repo → it reads `render.yaml` automatically.
 3. Fill in the required secret env vars when prompted (`MONDAY_API_TOKEN`, `MONDAY_DEALS_BOARD_ID`, `MONDAY_WORK_ORDERS_BOARD_ID`, `GROQ_API_KEY`).
 4. Deploy. Render builds with `pip install -r requirements.txt` and starts with `uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT`.
-5. Note the resulting URL, e.g. `https://skylark-drones-bi-agent.onrender.com`.
+5. Note the resulting URL. This deployment's is `https://skylark-drones-bussiness-agent.onrender.com`.
 
 (Any other host that runs a standard Python web service — Railway, Fly.io, a plain VM — works the same way; there's nothing Render-specific in the app code.)
 

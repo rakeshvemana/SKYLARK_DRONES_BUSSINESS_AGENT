@@ -22,7 +22,7 @@ class Settings:
 
     # LLM (Groq by default -- OpenAI-compatible chat completions API)
     GROQ_API_KEY: str = _env("GROQ_API_KEY")
-    GROQ_MODEL: str = _env("GROQ_MODEL", "llama-3.3-70b-versatile")
+    GROQ_MODEL: str = _env("GROQ_MODEL", "openai/gpt-oss-20b")
     GROQ_BASE_URL: str = _env("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 
     # App
